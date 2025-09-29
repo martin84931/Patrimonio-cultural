@@ -1,0 +1,151 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-100 py-6 px-6 md:px-12">
+  
+  <!-- HEADER igual al de las otras fichas -->
+  <header class="py-5 bg-red-400 mb-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <a href="{% url 'fichas:seleccionar_tipo_ficha' ficha_madre.id %}"></a>
+         <a class="text-white font-semibold flex items-center gap-2 hover:underline">
+        <ion-icon name="arrow-back-outline" class="text-2xl"></ion-icon>
+        Volver atrás
+      </a>
+      <h1 class="text-3xl font-bold text-white">Paleontología</h1>
+      <div></div>
+    </div>
+  </header>
+
+  <!-- GRAN DESPLEGABLE que contiene TODO el formulario -->
+  <details open class="max-w-7xl mx-auto bg-white rounded-lg shadow p-6">
+    <summary class="bg-green-600 text-white text-xl font-semibold px-4 py-2 rounded-md cursor-pointer">
+       Acta de Ingreso
+    </summary>
+
+    <form method="post" enctype="multipart/form-data"
+          class="space-y-6 text-sm text-left mt-4">
+      {% csrf_token %}
+
+       <input type="hidden" name="ficha_id" value="{{ ficha_madre.id }}">
+
+      <!-- Encabezado institucional -->
+      <div class="space-y-1 text-base">
+        <p class="font-medium">Dirección General de Patrimonio Cultural</p>
+        <p>Av. Belgrano Sur 555</p>
+        <p>Tel: 385-6992647 – contacto@patrimoniosde.gob.ar</p>
+        <p>Santiago del Estero – Argentina</p>
+      </div>
+
+      <!-- Número / Fecha -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="flex flex-col">
+          <label class="font-medium">Nº / Año</label>
+          <input type="text" name="numero_anio"
+                 class="mt-1 border border-gray-300 rounded-md p-2 w-full">
+        </div>
+        <div class="flex flex-col">
+          <label class="font-medium">Fecha</label>
+          <input type="date" name="fecha"
+                 class="mt-1 border border-gray-300 rounded-md p-2 w-full">
+        </div>
+      </div>
+
+      <p>Santiago del Estero, de 20</p>
+      <p class="mt-1">
+        De su libre y espontánea voluntad hace entrega del/os objeto/s a la
+        Dirección General de Patrimonio Cultural y por su intermedio al Área
+        de Antropología y Ciencias Naturales, quedando sujeto a perpetuidad
+        y sin restricción de uso.
+      </p>
+
+      <!-- Tipo de ingreso -->
+      <div>
+        <p class="font-medium mb-1">Tipo de ingreso:</p>
+        <div class="grid md:grid-cols-2 gap-2 justify-items-start">
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Donación</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Excavación arqueológica</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Legado</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Recolección</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Transferencia</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Otro</label>
+        </div>
+      </div>
+
+      <!-- Documentación respaldante -->
+      <div class="mt-5">
+        <p class="font-medium mb-1">Documentación respaldante:</p>
+        <div class="flex gap-6">
+          <label class="flex items-center gap-2"><input type="radio" name="doc_respaldo"> SI</label>
+          <label class="flex items-center gap-2"><input type="radio" name="doc_respaldo"> NO</label>
+        </div>
+        <p class="text-gray-500 text-xs mt-1">(tachar lo que no corresponda)</p>
+      </div>
+
+      <!-- Tipo de objeto -->
+      <div class="mt-5">
+        <p class="font-medium mb-1">Tipo de objeto:</p>
+        <div class="grid md:grid-cols-3 gap-2 justify-items-start">
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Cerámico</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Lítico</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Madera</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Malacológico</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Metal</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Óseo</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Paleontológico</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Restos humanos</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Textil</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Otro</label>
+        </div>
+      </div>
+
+      <!-- Descripción y procedencia -->
+  
+<div class="mt-5">
+  <label class="font-medium mb-1 block">Descripción y procedencia:</label>
+  <textarea
+    name="descripcion"
+    rows="4"
+    cols="120"
+    class="mt-1 block border border-gray-300 rounded-md p-2 w-full text-left"></textarea>
+</div>
+
+
+      <!-- Datos de la persona que entrega -->
+      <details class="border rounded-md shadow p-4 mt-4">
+        <summary class="bg-[#d2b48c] px-4 py-2 rounded text-lg font-semibold cursor-pointer">
+          Datos de la persona que entrega
+        </summary>
+        <div class="grid md:grid-cols-2 gap-4 mt-4">
+          <div> <label class="font-medium">Nombre y apellido</label> <input type="text" name="entrega_nombre" class="mt-1 border border-gray-300 rounded-md p-2 w-full text-left"> </div> 
+          <div> <label class="font-medium">DNI</label> <input type="text" name="entrega_dni" class="mt-1 border border-gray-300 rounded-md p-2 w-full text-left"> </div> 
+          <div> <label class="font-medium">Dirección</label> <input type="text" name="entrega_direccion" class="mt-1 border border-gray-300 rounded-md p-2 w-full text-left"> </div> 
+          <div> <label class="font-medium">Tel./E-mail</label> <input type="text" name="entrega_contacto" class="mt-1 border border-gray-300 rounded-md p-2 w-full text-left"> </div> 
+          <div> <label class="font-medium">Firma</label> <input type="text" name="entrega_firma" class="mt-1 border border-gray-300 rounded-md p-2 w-full text-left"> </div>
+        </div>
+      </details>
+
+      <!-- Datos del funcionario que recibe -->
+      <details class="border rounded-md shadow p-4 mt-4">
+        <summary class="bg-[#d2b48c] px-4 py-2 rounded text-lg font-semibold cursor-pointer">
+          Datos del funcionario que recibe
+        </summary>
+        <div class="grid md:grid-cols-2 gap-4 mt-4">
+          <div> <label class="font-medium">Nombre y apellido</label> <input type="text" name="funcionario_nombre" class="mt-1 border border-gray-300 rounded-md p-2 w-full text-left"> </div> 
+          <div> <label class="font-medium">Cargo</label> <input type="text" name="funcionario_cargo" class="mt-1 border border-gray-300 rounded-md p-2 w-full text-left"> </div> 
+          <div> <label class="font-medium">Firma</label> <input type="text" name="funcionario_firma" class="mt-1 border border-gray-300 rounded-md p-2 w-full text-left"> </div>
+        </div>
+      </details>
+
+      <!-- Botón -->
+      <div class="mt-4">
+        <button type="submit"
+                class="bg-blue-800 hover:bg-blue-900 text-white font-semibold px-6 py-2 rounded-md shadow">
+          Guardar Acta
+        </button>
+      </div>
+
+    </form>
+  </details>
+</div>
+{% endblock %}

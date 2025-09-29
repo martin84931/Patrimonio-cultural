@@ -1,0 +1,559 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  body {
+      height: 100%;
+  margin: 0;
+  padding: 0;
+  background-image: url("{% static 'img/antropologia.jpg' %}");
+  background-repeat: repeat;       /* Esto hace que la imagen se repita horizontal y verticalmente */
+  background-position: top left;   /* Opcional, para que la imagen empiece a repetirse desde arriba a la izquierda */
+  background-size: cover;            /* Así la imagen mantiene su tamaño original y se repite */
+  background-color: #f0f0f0;       /* Pone un color de fondo si la imagen no alcanza (opcional) */
+}
+  .coleccion-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #d1d5db; /* gray-300 */
+  }
+  .coleccion-nombre {
+    white-space: nowrap;
+    overflow: visible;
+  }
+</style>
+
+<div class="min-h-screen bg-black bg-opacity-50">
+
+  <!-- Header con título -->
+  <header class="py-5 bg-red-400">
+    <div class="max-w-[90%] mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <ion-icon name="arrow-back-outline" class="text-2xl text-white"></ion-icon>
+       {% if ficha_madre %}
+    <a href="{% url 'fichas:seleccionar_tipo_ficha' %}?madre={{ ficha_madre.id }}"
+       class="text-white font-semibold pb-1 border-b border-red-400 hover:border-black">
+       Volver atrás
+    </a>
+{% else %}
+    <a href="{% url 'fichas:lista_fichas' %}" 
+       class="text-white font-semibold pb-1 border-b border-red-400 hover:border-black">
+       Volver al listado
+    </a>
+{% endif %}
+
+      </div>
+      <h3 class="text-5xl text-center text-white font-bold">Antropología</h3>
+      <div></div>
+    </div>
+  </header>
+ <!-- Botón Volver al menú (idéntico al de formulario.html) -->
+<div class="flex justify-end mb-2">
+  
+</div>
+
+
+
+
+    {% if form.errors %}
+      <div class="bg-red-100 border border-red-400 text-red-700 p-4 mb-4 rounded">
+        <h3 class="font-bold mb-2">Errores en el formulario:</h3>
+        <ul>
+          {% for field in form %}
+            {% for error in field.errors %}
+              <li>{{ field.label }}: {{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+  
+     <form method="post" enctype="multipart/form-data" class="space-y-6">
+  {% csrf_token %}
+
+   <input type="hidden" name="ficha_id" value="{{ ficha_madre.id|default_if_none:'' }}">
+
+  <!-- Ficha completa -->
+  <details open class="max-w-6xl w-full mx-auto my-6 border rounded-lg shadow">
+  <summary class="bg-[#d2b48c] text-black px-4 py-3 rounded-t font-semibold text-lg cursor-pointer">
+      🦴 Ficha Madre
+    </summary>
+
+    <div class="p-6 bg-white bg-opacity-80 rounded-b-lg">
+
+
+  <!-- Encabezado de la ficha -->
+<div class="text-center mb-6">
+  <h1 class="text-2xl font-bold uppercase">
+    CENTRO DE INTERPRETACION Y CONSERVACIÓN DEL PATRIMONIO <br>
+    DE SANTIAGO DEL ESTERO (CICPSE)
+  </h1>
+  <h2 class="text-lg mt-4 font-semibold uppercase">
+    FICHA DE REGISTRO INTERNA PARA IDENTIFICACIÓN DE OBJETOS
+  </h2>
+</div>
+
+<!-- Campo N° -->
+<div class="mb-4">
+  <label for="nro_id" class="block text-sm font-medium text-gray-700">N°</label>
+  <input type="number" name="nro_id" id="nro_id" 
+         class="mt-1 block w-40 border border-gray-300 rounded-md p-2">
+</div>
+
+
+  <!--Datos de identificacion________________________________-->
+
+ <details  class="mb-6 border rounded p-4">
+    <summary class="bg-[#8abce6] text-black px-4 py-2 rounded font-semibold cursor-pointer w-fit mx-auto">
+  📄 Datos de Identificación
+</summary>
+
+
+  <div class="mt-1">
+    <label for="nro_id" class="block text-sm font-medium text-gray-700 mb-1">N°</label>
+    <input type="number" name="nro_id_sec" id="nro_id_sec" required class="block w-full border border-gray-300 rounded p-1 h-7 text-sm">
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-1">
+    <div>
+      <label for="sigla_cicpse" class="block text-sm font-medium text-gray-700 mb-1">N° de sigla CICPSE</label>
+      <input type="number" name="sigla_cicpse" id="sigla_cicpse" required class="block w-full border border-gray-300 rounded p-1 h-7 text-sm">
+    </div>
+    <div>
+      <label for="sigla_renicoa" class="block text-sm font-medium text-gray-700 mb-1">Sigla RENICOA</label>
+      <input type="text" name="sigla_renicoa" id="sigla_renicoa" class="block w-full border border-gray-300 rounded p-1 h-7 text-sm">
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-1">
+    <div>
+      <label for="otros_nros" class="block text-sm font-medium text-gray-700 mb-1">Otros N° de registro</label>
+      <input type="text" name="otros_nros" id="otros_nros" class="block w-full border border-gray-300 rounded p-1 h-7 text-sm">
+    </div>
+    <div>
+      <label for="nombre_coleccion" class="block text-sm font-medium text-gray-700 mb-1">Nombre de la colección</label>
+      <input type="text" name="nombre_coleccion" id="nombre_coleccion" required class="block w-full border border-gray-300 rounded p-1 h-7 text-sm">
+    </div>
+  </div>
+
+  <div class="mt-1">
+    <label for="nombre_descriptivo" class="block text-sm font-medium text-gray-700 mb-1">Nombre descriptivo</label>
+    <input type="text" name="nombre_descriptivo" id="nombre_descriptivo" class="block w-full border border-gray-300 rounded p-1 h-7 text-sm">
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-1">
+    <div>
+      <label for="tipo_material" class="block text-sm font-medium text-gray-700 mb-1">Tipo de material</label>
+      <input type="text" name="tipo_material" id="tipo_material" required class="block w-full border border-gray-300 rounded p-1 h-7 text-sm">
+    </div>
+    <div>
+      <label for="anio_coleccion" class="block text-sm font-medium text-gray-700 mb-1">Año de colección</label>
+      <input type="text" name="anio_coleccion" id="anio_coleccion" class="block w-full border border-gray-300 rounded p-1 h-7 text-sm">
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-1">
+    <div>
+      <label for="forma_ingreso" class="block text-sm font-medium text-gray-700 mb-1">Forma de ingreso</label>
+      <input type="text" name="forma_ingreso" id="forma_ingreso" required class="block w-full border border-gray-300 rounded p-1 h-7 text-sm">
+    </div>
+    <div>
+      <label for="ubicacion" class="block text-sm font-medium text-gray-700 mb-1">Ubicación</label>
+      <input type="text" name="ubicacion" id="ubicacion" required class="block w-full border border-gray-300 rounded p-1 h-7 text-sm">
+    </div>
+  </div>
+
+  <div class="mt-1">
+    <label for="otros_datos" class="block text-sm font-medium text-gray-700 mb-1">Otros datos</label>
+    <textarea name="otros_datos" id="otros_datos" rows="2" class="block w-full border border-gray-300 rounded p-1 h-12 text-sm"></textarea>
+  </div>
+</details>
+
+
+<!-- BLOQUE 2: Datos de Procedencia -->
+<details class="mb-6 border rounded p-2">
+  <summary class="bg-[#8abce6] text-black px-2 py-1 rounded font-semibold cursor-pointer text-base w-fit mx-auto">
+    🌍 Datos de Procedencia
+  </summary>
+
+  <div class="mt-1 space-y-1">
+
+    <!-- País / Provincia o Región -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+      <div>
+        <label for="pais" class="text-base font-medium text-gray-700">País</label>
+        <input type="text" name="pais" id="pais" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+      </div>
+      <div>
+        <label for="pais_region" class="text-base font-medium text-gray-700">Provincia / Región</label>
+        <input type="text" name="pais_region" id="pais_region" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+      </div>
+    </div>
+
+    <!-- Departamento / Localidad -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+      <div>
+        <label for="departamento" class="text-base font-medium text-gray-700">Departamento</label>
+        <input type="text" name="departamento" id="departamento" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+      </div>
+      <div>
+        <label for="localidad" class="text-base font-medium text-gray-700">Localidad</label>
+        <input type="text" name="localidad" id="localidad" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+      </div>
+    </div>
+
+    <!-- Sitio arqueológico -->
+    <div>
+      <label for="sitio_arqueologico" class="text-base font-medium text-gray-700">Sitio arqueológico</label>
+      <input type="text" name="sitio_arqueologico" id="sitio_arqueologico" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+
+    <!-- Datos contextuales -->
+    <div>
+      <label for="datos_contextuales" class="text-base font-medium text-gray-700">Datos contextuales</label>
+      <textarea name="datos_contextuales" id="datos_contextuales" rows="3" class="block w-full border border-gray-300 rounded p-1 h-12 text-base"></textarea>
+    </div>
+
+  </div>
+</details>
+
+
+
+<!-- BLOQUE 3: Descripción del Objeto -->
+<details class="mb-6 border rounded p-2">
+  <summary class="bg-[#8abce6] text-black px-2 py-1 rounded font-semibold cursor-pointer text-base w-fit mx-auto">
+    📦 Descripción del Objeto
+  </summary>
+
+  <!-- SUBSECCIÓN: Descripción -->
+  <h3 class="text-lg font-semibold mt-2 mb-1">Descripción</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-2 space-y-1">
+    <div>
+      <label for="forma" class="text-base font-medium text-gray-700">Forma</label>
+      <input type="text" name="forma" id="forma" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+    <div>
+      <label for="tecnica" class="text-base font-medium text-gray-700">Técnica</label>
+      <input type="text" name="tecnica" id="tecnica" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+    <div class="md:col-span-2">
+      <label for="descripcion" class="text-base font-medium text-gray-700">Descripción</label>
+      <textarea name="descripcion" id="descripcion" rows="3" class="block w-full border border-gray-300 rounded p-1 h-12 text-base"></textarea>
+    </div>
+    <div class="md:col-span-2">
+      <label for="adscripcion_cultural_temporal" class="text-base font-medium text-gray-700">Adscripción cultural / temporal</label>
+      <input type="text" name="adscripcion_cultural_temporal" id="adscripcion_cultural_temporal" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+  </div>
+
+  <!-- SUBSECCIÓN: Medidas en cm. -->
+  <h3 class="text-lg font-semibold mt-2 mb-1">Medidas (en cm.)</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-2 space-y-1">
+    <div>
+      <label for="altura_largo" class="text-base font-medium text-gray-700">Altura / Largo</label>
+      <input type="number" step="0.01" name="altura_largo" id="altura_largo" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+    <div>
+      <label for="ancho_diametro_maximo" class="text-base font-medium text-gray-700">Ancho / Diámetro máx.</label>
+      <input type="number" step="0.01" name="ancho_diametro_maximo" id="ancho_diametro_maximo" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+    <div>
+      <label for="espesor" class="text-base font-medium text-gray-700">Espesor</label>
+      <input type="number" step="0.01" name="espesor" id="espesor" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+    <div>
+      <label for="otras_alturas" class="text-base font-medium text-gray-700">Otras alturas</label>
+      <input type="number" step="0.01" name="otras_alturas" id="otras_alturas" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+    <div>
+      <label for="diametro_minimo" class="text-base font-medium text-gray-700">Diámetro mínimo</label>
+      <input type="number" step="0.01" name="diametro_minimo" id="diametro_minimo" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+    <div>
+      <label for="otras_medidas" class="text-base font-medium text-gray-700">Otras medidas</label>
+      <input type="text" name="otras_medidas" id="otras_medidas" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+  </div>
+</details>
+
+
+
+
+
+
+<!-- BLOQUE 4: Datos del Registro -->
+<details class="mb-6 border rounded p-2">
+  <summary class="bg-[#8abce6] text-black px-2 py-1 rounded font-semibold cursor-pointer text-base w-fit mx-auto">
+    📝 Datos del Registro
+  </summary>
+
+  <div class="mt-1 space-y-1">
+
+    <!-- Fecha del registro -->
+    <div>
+      <label for="fecha_registro" class="text-base font-medium text-gray-700">Fecha del registro</label>
+      <input type="date" name="fecha_registro" id="fecha_registro" required class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+
+    <!-- Nombre y apellido -->
+    <div>
+      <label for="nombre_apellido" class="text-base font-medium text-gray-700">Nombre y apellido</label>
+      <input type="text" name="nombre_apellido" id="nombre_apellido" required class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+
+    <!-- DNI / Designación -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+      <div>
+        <label for="dni" class="text-base font-medium text-gray-700">DNI</label>
+        <input type="number" name="dni" id="dni" required class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+      </div>
+      <div>
+        <label for="designacion" class="text-base font-medium text-gray-700">Designación</label>
+        <input type="text" name="designacion" id="designacion" required class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+      </div>
+    </div>
+
+    <!-- Contacto -->
+    <div>
+      <label for="contacto" class="text-base font-medium text-gray-700">Contacto</label>
+      <input type="text" name="contacto" id="contacto" required class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+    </div>
+
+  </div>
+</details>
+
+
+<!-- BLOQUE 5: Estado de Conservación -->
+<details class="mb-6 border rounded p-2">
+  <summary class="bg-[#8abce6] text-black px-2 py-1 rounded font-semibold cursor-pointer text-base w-fit mx-auto">
+    🧪 Estado de Conservación
+  </summary>
+
+  <div class="mt-1 space-y-1">
+
+    <!-- Estados generales -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+      <div>
+        <label for="estado_conservacion" class="text-base font-medium text-gray-700">Estado de Conservación</label>
+        <select name="estado_conservacion" id="estado_conservacion" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+          <option value="">Selecciona una opción</option>
+          <option value="malo">Malo</option>
+          <option value="regular">Regular</option>
+          <option value="bueno">Bueno</option>
+          <option value="muy bueno">Muy bueno</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="estado_estructural" class="text-base font-medium text-gray-700">Estado Estructural</label>
+        <select name="estado_estructural" id="estado_estructural" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+          <option value="">Selecciona una opción</option>
+          <option value="entero">Entero</option>
+          <option value="fragmentado">Fragmentado</option>
+          <option value="completo">Completo</option>
+          <option value="incompleto">Incompleto</option>
+          <option value="rajado_agrietado">Rajado / Agrietado</option>
+          <option value="restaurado">Restaurado</option>
+          <option value="deformado">Deformado</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="estado_superficie" class="text-base font-medium text-gray-700">Estado de Superficie</label>
+        <select name="estado_superficie" id="estado_superficie" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+          <option value="">Selecciona una opción</option>
+          <option value="sin_deterioro">Sin deterioro</option>
+          <option value="suciedad_superficial">Suciedad superficial</option>
+          <option value="depositos_foraneos">Depósitos foráneos</option>
+          <option value="desgaste">Desgaste</option>
+          <option value="perdida">Pérdida</option>
+          <option value="manchas">Manchas</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="my-2">
+
+    <!-- Características del deterioro -->
+    <h3 class="text-base font-semibold mb-1">Características del deterioro</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+      <div>
+        <label for="deterioro_quimico" class="text-base font-medium text-gray-700">Químico</label>
+        <select name="deterioro_quimico" id="deterioro_quimico" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+          <option value="">Selecciona una opción</option>
+          <option value="sales">Sales</option>
+          <option value="oxidos_corrosion">Óxidos / Corrosión</option>
+        </select>
+      </div>
+      <div>
+        <label for="deterioro_mecanico" class="text-base font-medium text-gray-700">Mecánico</label>
+        <select name="deterioro_mecanico" id="deterioro_mecanico" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+          <option value="">Selecciona una opción</option>
+          <option value="golpe">Golpe</option>
+          <option value="corte">Corte</option>
+        </select>
+      </div>
+      <div>
+        <label for="deterioro_biologico" class="text-base font-medium text-gray-700">Biológico</label>
+        <select name="deterioro_biologico" id="deterioro_biologico" class="block w-full border border-gray-300 rounded p-1 h-7 text-base">
+          <option value="">Selecciona una opción</option>
+          <option value="vegetal">Vegetal</option>
+          <option value="animal">Animal</option>
+          <option value="insecto">Insecto</option>
+          <option value="moho_hongo">Moho / Hongo</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Intervenciones / Observaciones -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-1">
+      <div>
+        <label for="intervenciones" class="text-base font-medium text-gray-700">Intervenciones</label>
+        <textarea name="intervenciones" id="intervenciones" rows="3" class="block w-full border border-gray-300 rounded p-1 h-12 text-base"></textarea>
+      </div>
+      <div>
+        <label for="observaciones" class="text-base font-medium text-gray-700">Observaciones</label>
+        <textarea name="observaciones" id="observaciones" rows="3" class="block w-full border border-gray-300 rounded p-1 h-12 text-base"></textarea>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+
+<!-- BLOQUE 6: Datos Adicionales -->
+<details class="mb-6 border rounded p-2">
+  <summary class="bg-[#8abce6] text-black px-2 py-1 rounded font-semibold cursor-pointer text-base w-fit mx-auto">
+    📁 Datos Adicionales
+  </summary>
+
+  <div class="mt-1 space-y-1">
+
+    <div>
+      <label for="intervenciones_investigacion" class="text-base font-medium text-gray-700">Intervenciones de investigación</label>
+      <textarea name="intervenciones_investigacion" id="intervenciones_investigacion" rows="2" class="mt-1 block w-full border border-gray-300 rounded p-1 h-12 text-base"></textarea>
+    </div>
+
+    <div>
+      <label for="prestamos_exposiciones" class="text-base font-medium text-gray-700">Préstamos / exposiciones</label>
+      <textarea name="prestamos_exposiciones" id="prestamos_exposiciones" rows="2" class="mt-1 block w-full border border-gray-300 rounded p-1 h-12 text-base"></textarea>
+    </div>
+
+    <div>
+      <label for="ubicaciones_anteriores" class="text-base font-medium text-gray-700">Ubicaciones anteriores</label>
+      <textarea name="ubicaciones_anteriores" id="ubicaciones_anteriores" rows="2" class="mt-1 block w-full border border-gray-300 rounded p-1 h-12 text-base"></textarea>
+    </div>
+
+    <div>
+      <label for="documentacion_asociada" class="text-base font-medium text-gray-700">Documentación asociada al objeto</label>
+      <textarea name="documentacion_asociada" id="documentacion_asociada" rows="2" class="mt-1 block w-full border border-gray-300 rounded p-1 h-12 text-base" placeholder="Etiquetas, informes, artículos..."></textarea>
+    </div>
+
+    <div>
+      <label for="asociacion_otros_lotes_objetos" class="text-base font-medium text-gray-700">Asociación con otros lotes / objetos</label>
+      <textarea name="asociacion_otros_lotes_objetos" id="asociacion_otros_lotes_objetos" rows="2" class="mt-1 block w-full border border-gray-300 rounded p-1 h-12 text-base"></textarea>
+    </div>
+
+    <div>
+      <label for="historia_objeto" class="text-base font-medium text-gray-700">Historia del objeto en la institución</label>
+      <textarea name="historia_objeto" id="historia_objeto" rows="2" class="mt-1 block w-full border border-gray-300 rounded p-1 h-12 text-base" placeholder="A quién perteneció, actas de ingreso, etc."></textarea>
+    </div>
+
+    <div>
+      <label for="otra_informacion" class="text-base font-medium text-gray-700">Otra información</label>
+      <textarea name="otra_informacion" id="otra_informacion" rows="2" class="mt-1 block w-full border border-gray-300 rounded p-1 h-12 text-base"></textarea>
+    </div>
+
+  </div>
+</details>
+
+
+
+
+
+<!-- BLOQUE 7: Fotografías -->
+<details class="mb-6 border rounded p-2">
+  <summary class="bg-[#8abce6] text-black px-2 py-1 rounded font-semibold cursor-pointer text-base w-fit mx-auto">
+    📷 Fotografías
+  </summary>
+
+  <div class="mt-1 space-y-1">
+
+    <!-- Foto sin intervención -->
+    <div>
+      <label for="foto_sin_intervencion" class="text-base font-medium text-gray-700">Del objeto sin intervención</label>
+      <input type="file" name="foto_sin_intervencion" id="foto_sin_intervencion"
+        accept="image/*"
+        class="mt-1 block w-full text-base text-gray-700 file:border file:border-gray-300 file:p-1 h-7">
+    </div>
+
+    <!-- Foto intervenido -->
+    <div>
+      <label for="foto_intervenido" class="text-base font-medium text-gray-700">Del objeto intervenido</label>
+      <input type="file" name="foto_intervenido" id="foto_intervenido"
+        accept="image/*"
+        class="mt-1 block w-full text-base text-gray-700 file:border file:border-gray-300 file:p-1 h-7">
+    </div>
+
+    <!-- Foto de rótulos -->
+    <div>
+      <label for="foto_rotulos" class="text-base font-medium text-gray-700">Rótulos / Detalles</label>
+      <input type="file" name="foto_rotulos" id="foto_rotulos"
+        accept="image/*"
+        class="mt-1 block w-full text-base text-gray-700 file:border file:border-gray-300 file:p-1 h-7">
+    </div>
+
+    <!-- Otras fotografías -->
+    <div>
+      <label for="otras_fotografias" class="text-base font-medium text-gray-700">Otras fotografías</label>
+      <input type="file" name="otras_fotografias" id="otras_fotografias"
+        accept="image/*"
+        class="mt-1 block w-full text-base text-gray-700 file:border file:border-gray-300 file:p-1 h-7">
+    </div>
+
+  </div>
+</details>
+
+
+
+
+<div class="flex flex-col md:flex-row md:justify-between mt-6 gap-4">
+
+   <!-- Botones de guardado -->
+    <div class="flex flex-col md:flex-row md:justify-between mt-6 gap-4">
+      <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+        <button type="submit" name="action" value="guardar_temporal" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full sm:w-auto text-center">Guardar Cambios</button>
+        <button type="submit" name="action" value="guardar_definitivo" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-full sm:w-auto text-center">Guardar Ficha</button>
+      </div>
+    </div>
+</div>
+  </form>
+
+  <!-- Botón añadir ficha (nuevo borrador) -->
+   
+<form method="POST" action="{% url 'fichas:crear_borrador' %}" class="mt-4">
+    {% csrf_token %}
+    <input type="hidden" name="madre_id" value="{{ ficha_madre.id }}">
+    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">
+        Añadir Ficha
+    </button>
+</form>
+
+
+
+
+
+
+
+
+    </div>
+  
+
+  
+
+
+{% endblock %}

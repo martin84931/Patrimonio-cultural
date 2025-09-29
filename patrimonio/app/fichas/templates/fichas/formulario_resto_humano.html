@@ -1,0 +1,880 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  body {
+    background-image: url("{% static 'img/antropologia.jpg' %}");
+    background-repeat: repeat;
+    background-position: top left;
+    background-size: cover;
+    background-color: #f0f0f0;
+  }
+
+  summary {
+    margin-top: 0 !important;
+  }
+
+  details {
+    margin-top: 0 !important;
+  }
+</style>
+
+
+<div class="min-h-screen bg-black bg-opacity-50">
+
+  <!-- Header general -->
+  <header class="py-5 bg-red-400">
+    <div class="max-w-[90%] mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <ion-icon name="arrow-back-outline" class="text-2xl text-white"></ion-icon>
+         <a href="{% url 'fichas:seleccionar_tipo_ficha' ficha_madre.id %}"></a>
+          <a class="text-white font-semibold pb-1 border-b border-red-400 hover:border-black">
+          Volver atrás
+        </a>
+      </div>
+      <h3 class="text-5xl text-center text-white font-bold">Paleontología</h3>
+      <div></div>
+    </div>
+  </header>
+
+  <!-- Formulario -->
+  <form method="post" enctype="multipart/form-data" class="space-y-0">
+    {% csrf_token %}
+
+ <input type="hidden" name="ficha_id" value="{{ ficha_madre.id }}">
+
+    <!-- Encabezado institucional (bloque azul) -->
+    <div class="w-[95%] mx-auto bg-blue-900 text-white rounded-t-lg px-6 py-4 mt-6 shadow">
+      <div class="flex flex-col md:flex-row md:justify-between md:items-center">
+        <!-- Columna izquierda -->
+        <div class="mb-4 md:mb-0">
+          <h2 class="text-lg font-bold">ReNYCOA</h2>
+          <p class="text-sm leading-tight">Registro Nacional de Yacimientos,<br>Colecciones y Objetos Arqueológicos</p>
+        </div>
+
+        <!-- Columna centro -->
+        <div class="text-center">
+          <h1 class="text-2xl font-extrabold uppercase tracking-widest">Ficha única para registro</h1>
+          <h2 class="text-lg font-semibold mt-1 uppercase">Restos Humanos</h2>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="text-white">
+          <p class="text-sm font-semibold mb-1">N° de identificación</p>
+
+          <label for="sigla" class="block text-sm">Sigla *</label>
+          <input type="text" name="sigla" id="sigla"
+            class="mt-1 mb-2 block w-full rounded-md border border-gray-300 text-black p-2">
+
+          <label for="coleccion_inventario" class="block text-sm">Colección / Inventario *</label>
+          <input type="text" name="coleccion_inventario" id="coleccion_inventario"
+            class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+        </div>
+      </div>
+    </div>
+
+
+    <!-- BLOQUE 0: Guardado de datos (formato unificado con Arqueología) -->
+    <details class="w-[95%] mx-auto bg-white p-6 rounded-lg shadow border mb-0">
+
+      <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+        💾 I. Guardado de datos
+      </summary>
+      
+
+      <div class="mt-0 grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Colección -->
+        <div>
+          <label for="coleccion" class="block text-sm font-medium text-gray-700">Colección</label>
+          <select id="coleccion" name="coleccion" required
+            class="mt-1 block w-full border border-gray-300 rounded-md p-2">
+            <option value="">-- Seleccione o deje en blanco --</option>
+            <option value="coleccion1">Colección 1</option>
+            <option value="coleccion2">Colección 2</option>
+            <option value="coleccion3">Colección 3</option>
+            <option value="coleccion4">Colección 4</option>
+          </select>
+        </div>
+
+        <!-- Sitio -->
+        <div>
+          <label for="sitio" class="block text-sm font-medium text-gray-700">Sitio</label>
+          <select id="sitio" name="sitio" required class="mt-1 block w-full border border-gray-300 rounded-md p-2">
+            <option value="">-- Seleccione o deje en blanco --</option>
+            <option value="sitio1">Sitio 1</option>
+            <option value="sitio2">Sitio 2</option>
+            <option value="sitio3">Sitio 3</option>
+            <option value="sitio4">Sitio 4</option>
+          </select>
+        </div>
+
+        <!-- Tipo de material -->
+        <div>
+          <label for="tipo_material" class="block text-sm font-medium text-gray-700">Tipo de material</label>
+          <select id="tipo_material" name="tipo_material" required
+            class="mt-1 block w-full border border-gray-300 rounded-md p-2">
+            <option value="">-- Seleccione o deje en blanco --</option>
+            <option value="tipo1">Tipo 1</option>
+            <option value="tipo2">Tipo 2</option>
+            <option value="tipo3">Tipo 3</option>
+            <option value="tipo4">Tipo 4</option>
+          </select>
+        </div>
+
+        <!-- Nombre descriptivo -->
+        <div>
+          <label for="nombre_descriptivo" class="block text-sm font-medium text-gray-700">Nombre descriptivo</label>
+          <select id="nombre_descriptivo" name="nombre_descriptivo" required
+            class="mt-1 block w-full border border-gray-300 rounded-md p-2">
+            <option value="">-- Seleccione o deje en blanco --</option>
+            <option value="nombre1">Nombre 1</option>
+            <option value="nombre2">Nombre 2</option>
+            <option value="nombre3">Nombre 3</option>
+            <option value="nombre4">Nombre 4</option>
+          </select>
+        </div>
+
+      </div>
+    </details>
+
+    <!-- BLOQUE II – Información Técnica -->
+     
+    <details class="w-[95%] mx-auto bg-white p-6 rounded-lg shadow border mb-0">
+      <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+        📋 II. Información Técnica
+      </summary>
+
+      <hr class="my-3">
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 text-sm text-gray-800 items-start">
+
+        <!-- INDIVIDUO -->
+        <div class="text-sm text-gray-800 space-y-1 pl-2">
+          <label class="block font-semibold text-red-600 mb-1"> Individuo *</label>
+          <div class="grid grid-cols-2 gap-x-8">
+            <label class="flex items-center gap-[6px]">
+              <input type="radio" name="edad" value="Perinato" class="accent-red-600">
+              <span>Perinato</span>
+            </label>
+            <label class="flex items-center gap-[6px]">
+              <input type="radio" name="sexo" value="Femenino" class="accent-red-600">
+              <span>Femenino</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-8">
+            <label class="flex items-center gap-[6px]">
+              <input type="radio" name="edad" value="Sub-adulto" class="accent-red-600">
+              <span>Sub-adulto</span>
+            </label>
+            <label class="flex items-center gap-[6px]">
+              <input type="radio" name="sexo" value="Masculino" class="accent-red-600">
+              <span>Masculino</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-8">
+            <label class="flex items-center gap-[6px]">
+              <input type="radio" name="edad" value="Adulto" class="accent-red-600">
+              <span>Adulto</span>
+            </label>
+            <label class="flex items-center gap-[6px]">
+              <input type="radio" name="sexo" value="Indeterminado" class="accent-red-600">
+              <span>Indeterminado</span>
+            </label>
+          </div>
+
+        </div>
+
+
+        <!-- CONJUNTO + MNI -->
+        <div>
+          <span class="font-semibold text-red-600 block mb-1"> Conjunto *</span>
+          <div class="flex items-center gap-3 pl-1 mt-1">
+            <label class="flex items-center gap-[4px]">
+              <input type="checkbox" name="conjunto" class="accent-red-600">
+              <span>Sí</span>
+            </label>
+            <label class="flex items-center gap-[4px] text-xs">
+              <span>MNI:</span>
+              <input type="number" name="mni" id="mni" class="w-16 border border-gray-300 rounded-md p-1">
+            </label>
+          </div>
+        </div>
+
+        <!-- CANTIDAD -->
+        <div>
+          <label for="cantidad" class="block font-semibold text-red-600 mb-1"> Cantidad *</label>
+          <input type="number" name="cantidad" id="cantidad" class="w-20 border border-gray-300 rounded-md p-2">
+        </div>
+
+        <!-- INVENTARIO + REGISTRO -->
+        <div>
+          <label for="nro_inventario" class="block font-semibold text-gray-800 mb-1">📁 N° Inventario</label>
+          <input type="text" name="nro_inventario" id="nro_inventario"
+            class="w-full border border-gray-300 rounded-md p-2">
+          <label class="inline-flex items-center align-middle text-sm text-gray-700 mt-2">
+            <input type="checkbox" name="registro_inicial" class="accent-gray-600 inline-block align-middle !m-0 !p-0">
+            <span class="ml-[2px]">Registro Inicial</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Subtítulo decorativo para Partes esqueletales -->
+      <!-- Subtítulo en recuadro -->
+      <div class="mt-6">
+        <span class="inline-block bg-[#f0ece4] text-gray-800 font-semibold px-3 py-1 rounded mb-3">
+          Partes esqueletales
+        </span>
+      </div>
+
+      <!-- Línea con check y radios -->
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pl-2 text-sm text-gray-800">
+
+        <!-- Cráneo (checkbox) -->
+        <label class="inline-flex items-center gap-1">
+          <input type="checkbox" name="parte_craneo" class="accent-blue-600">
+          Cráneo
+        </label>
+
+        <!-- Fragmentado -->
+        <label class="inline-flex items-center gap-1 border px-2 py-1 rounded">
+          <input type="radio" name="estado_parte" value="fragmentado" class="accent-blue-600">
+          Fragmentado
+        </label>
+
+        <!-- Entero -->
+        <label class="inline-flex items-center gap-1 border px-2 py-1 rounded">
+          <input type="radio" name="estado_parte" value="entero" class="accent-blue-600">
+          Entero
+        </label>
+
+        <!-- Deformado -->
+        <label class="inline-flex items-center gap-1">
+          <input type="radio" name="estado_parte" value="deformado" class="accent-blue-600">
+          Deformado
+        </label>
+
+      </div>
+      <!-- Fila de partes esqueletales (segunda línea) -->
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mt-2 pl-2 text-sm text-gray-800">
+
+        <label class="inline-flex items-center gap-1">
+          <input type="checkbox" name="mandibula" class="accent-blue-600"> Mandíbula
+        </label>
+
+        <label class="inline-flex items-center gap-1">
+          <input type="checkbox" name="costillas" class="accent-blue-600"> Costillas
+        </label>
+
+        <label class="inline-flex items-center gap-1">
+          <input type="checkbox" name="vertebras" class="accent-blue-600"> Vértebras
+        </label>
+
+        <label class="inline-flex items-center gap-1">
+          <input type="checkbox" name="esternon" class="accent-blue-600"> Esternón
+        </label>
+
+        <label class="inline-flex items-center gap-1">
+          <input type="checkbox" name="sacro" class="accent-blue-600"> Sacro
+        </label>
+
+        <label class="inline-flex items-center gap-1">
+          <input type="checkbox" name="coxis" class="accent-blue-600"> Coxis
+        </label>
+
+        <label class="inline-flex items-center gap-1">
+          <input type="checkbox" name="carpianos" class="accent-blue-600"> Carpianos
+        </label>
+
+        <label class="inline-flex items-center gap-1">
+          <input type="checkbox" name="tarsianos" class="accent-blue-600"> Tarsianos
+        </label>
+
+        <label class="inline-flex items-center gap-1">
+          <input type="checkbox" name="cabello" class="accent-blue-600"> Cabello
+        </label>
+
+        <div class="flex items-center space-x-2">
+          <input type="checkbox" id="biologico_moho" name="biologico_moho" class="h-4 w-4 text-blue-600">
+          <label for="biologico_moho">Tejido blando</label>
+        </div>
+        <!--dientes y molares-->
+        <div class="md:col-span-2">
+          <label class="block font-semibold text-red-600 mb-1"></label>
+
+          <!-- Fila: Dientes y Molares con campos de cantidad -->
+          <div class="flex flex-wrap items-end gap-x-8 gap-y-4 mt-2 pl-2 text-sm text-gray-800">
+
+            <!-- Dientes -->
+            <div class="flex flex-col">
+              <label class="inline-flex items-center gap-1 mb-1">
+                <input type="checkbox" name="dientes" class="accent-blue-600"> Dientes
+              </label>
+              <label for="cantidad_dientes" class="text-xs text-gray-700">Cantidad</label>
+              <input type="number" id="cantidad_dientes" name="cantidad_dientes"
+                class="w-24 border border-gray-300 rounded-md p-1">
+            </div>
+
+            <!-- Molares -->
+            <div class="flex flex-col">
+              <label class="inline-flex items-center gap-1 mb-1">
+                <input type="checkbox" name="molares" class="accent-blue-600"> Molares
+              </label>
+              <label for="cantidad_molares" class="text-xs text-gray-700">Cantidad</label>
+              <input type="number" id="cantidad_molares" name="cantidad_molares"
+                class="w-24 border border-gray-300 rounded-md p-1">
+            </div>
+
+          </div>
+          <div class="md:col-span-5">
+            <div class="h-4"></div>
+
+            <div class="h-1"></div>
+
+            <!-- Contenedor de dos columnas -->
+            <div class="md:col-span-5">
+
+
+              <div class="grid [grid-template-columns:1fr_1fr_1.5fr] gap-x-8 text-sm text-gray-800 pl-2">
+
+
+                <!-- COLUMNA IZQUIERDA -->
+                <div>
+                  <!-- Encabezado -->
+                  <div class="grid grid-cols-3 items-end mb-1 font-semibold">
+                    <span></span>
+                    <span class="justify-self-center">Izquierda</span>
+                    <span class="justify-self-end pr-2">F</span>
+                  </div>
+
+                  <div class="space-y-1">
+                    <!-- Filas -->
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="izq_clavicula" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Clavícula</span>
+                      <input type="radio" name="estado_izq_clavicula" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="izq_escapula" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Escápula</span>
+                      <input type="radio" name="estado_izq_escapula" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="izq_humero" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Húmero</span>
+                      <input type="radio" name="estado_izq_humero" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="izq_radio" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Radio</span>
+                      <input type="radio" name="estado_izq_radio" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="izq_cubito" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Cúbito</span>
+                      <input type="radio" name="estado_izq_cubito" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="izq_pelvis" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Pelvis</span>
+                      <input type="radio" name="estado_izq_pelvis" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="izq_femur" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Fémur</span>
+                      <input type="radio" name="estado_izq_femur" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="izq_tibia" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Tibia</span>
+                      <input type="radio" name="estado_izq_tibia" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="izq_perone" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Peroné</span>
+                      <input type="radio" name="estado_izq_perone" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- COLUMNA DERECHA -->
+                <div>
+                  <!-- Encabezado -->
+                  <div class="grid grid-cols-3 items-end mb-1 font-semibold">
+                    <span></span>
+                    <span class="justify-self-center">Derecha</span>
+                    <span class="justify-self-end pr-2">F</span>
+                  </div>
+
+                  <div class="space-y-1">
+                    <!-- Filas -->
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="der_clavicula" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Clavícula</span>
+                      <input type="radio" name="estado_der_clavicula" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="der_escapula" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Escápula</span>
+                      <input type="radio" name="estado_der_escapula" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="der_humero" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Húmero</span>
+                      <input type="radio" name="estado_der_humero" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="der_radio" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Radio</span>
+                      <input type="radio" name="estado_der_radio" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="der_cubito" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Cúbito</span>
+                      <input type="radio" name="estado_der_cubito" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="der_pelvis" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Pelvis</span>
+                      <input type="radio" name="estado_der_pelvis" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="der_femur" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Fémur</span>
+                      <input type="radio" name="estado_der_femur" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="der_tibia" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Tibia</span>
+                      <input type="radio" name="estado_der_tibia" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                    <div class="grid grid-cols-3 items-center">
+                      <input type="checkbox" name="der_perone" class="accent-red-600 justify-self-start">
+                      <span class="justify-self-center">Peroné</span>
+                      <input type="radio" name="estado_der_perone" value="F" class="accent-red-600 justify-self-end">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- COLUMNA OBSERVACIONES -->
+                <div class="mt-1">
+                  <label for="obs_miembros" class="block font-semibold text-gray-800 mb-1">🟨 Observaciones</label>
+                  <textarea id="obs_miembros" name="obs_miembros" rows="9"
+                    class="w-[360px] border border-gray-300 rounded-md p-2 text-sm text-gray-800"
+                    placeholder="Anotaciones relevantes sobre el estado de los miembros..."></textarea>
+                </div>
+
+
+
+              </div>
+            </div>
+    </details>
+
+
+    <!-- Bloque 3. Estado de Conservación -->
+    <details class="w-[95%] mx-auto bg-white p-6 rounded-lg shadow border mb-0">
+
+      <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+        📦 III. Estado de Conservación
+      </summary>
+
+
+      <!-- 1. Estado general -->
+      <div class="mt-2">
+        <p class="text-sm font-medium text-gray-700 mb-1">Estado general</p>
+        <div class="flex flex-wrap gap-3 text-sm text-gray-800">
+          <label class="inline-flex items-center">
+            <input type="radio" name="estado_general" value="muy_bueno" class="mr-1"> Muy bueno
+          </label>
+          <label class="inline-flex items-center">
+            <input type="radio" name="estado_general" value="bueno" class="mr-1"> Bueno
+          </label>
+          <label class="inline-flex items-center">
+            <input type="radio" name="estado_general" value="regular" class="mr-1"> Regular
+          </label>
+          <label class="inline-flex items-center">
+            <input type="radio" name="estado_general" value="malo" class="mr-1"> Malo
+          </label>
+        </div>
+      </div>
+
+      <!-- Separador fino -->
+      <hr class="my-3">
+
+      <!-- 2. Características del deterioro -->
+      <div>
+        <span class="inline-block bg-[#f0ece4] text-gray-800 font-semibold px-3 py-1 rounded mb-3">
+          Características del deterioro
+        </span>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-800">
+
+          <!-- Químico -->
+          <div>
+            <p class="font-semibold underline mb-1">Químico</p>
+            <div class="flex items-center space-x-2 mb-1">
+              <input type="checkbox" id="quimico_sales" name="quimico_sales" class="h-4 w-4 text-blue-600">
+              <label for="quimico_sales">Sales</label>
+            </div>
+            <div class="flex items-center space-x-2">
+              <input type="checkbox" id="quimico_suelo" name="quimico_suelo" class="h-4 w-4 text-blue-600">
+              <label for="quimico_suelo">Suelo</label>
+            </div>
+          </div>
+
+          <!-- Mecánico -->
+          <div>
+            <p class="font-semibold underline mb-1">Mecánico</p>
+            <div class="flex items-center space-x-2 mb-1">
+              <input type="checkbox" id="mecanico_golpes" name="mecanico_golpes" class="h-4 w-4 text-blue-600">
+              <label for="mecanico_golpes">Golpes</label>
+            </div>
+            <div class="flex items-center space-x-2 mb-1">
+              <input type="checkbox" id="mecanico_cortes" name="mecanico_cortes" class="h-4 w-4 text-blue-600">
+              <label for="mecanico_cortes">Cortes</label>
+            </div>
+            <div class="flex items-center space-x-2">
+              <input type="checkbox" id="mecanico_otro" name="mecanico_otro" class="h-4 w-4 text-blue-600">
+              <label for="mecanico_otro">Otro</label>
+            </div>
+          </div>
+
+          <!-- Biológico -->
+          <div>
+            <p class="font-semibold underline mb-1">Biológico</p>
+            <div class="flex items-center space-x-2 mb-1">
+              <input type="checkbox" id="biologico_vegetal" name="biologico_vegetal" class="h-4 w-4 text-blue-600">
+              <label for="biologico_vegetal">Vegetal</label>
+            </div>
+            <div class="flex items-center space-x-2 mb-1">
+              <input type="checkbox" id="biologico_animal" name="biologico_animal" class="h-4 w-4 text-blue-600">
+              <label for="biologico_animal">Animal</label>
+            </div>
+            <div class="flex items-center space-x-2 mb-1">
+              <input type="checkbox" id="biologico_insecto" name="biologico_insecto" class="h-4 w-4 text-blue-600">
+              <label for="biologico_insecto">Insecto</label>
+            </div>
+            <div class="flex items-center space-x-2">
+              <input type="checkbox" id="biologico_moho" name="biologico_moho" class="h-4 w-4 text-blue-600">
+              <label for="biologico_moho">Moho / Hongo</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Observaciones -->
+      <div class="mt-4">
+        <label for="observaciones_conservacion"
+          class="block text-sm font-medium text-gray-700 mb-1">Observaciones</label>
+        <textarea name="observaciones_conservacion" id="observaciones_conservacion" rows="3"
+          class="block w-full border border-gray-300 rounded-md p-2"></textarea>
+      </div>
+    </details>
+
+    <!-- Bloque 4. Información de Contexto -->
+    <details class="w-[95%] mx-auto bg-white p-6 rounded-lg shadow border mb-0">
+      <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+        🗺️ IV. Información de Contexto
+      </summary>
+
+      <hr class="my-3">
+
+      <!-- Modo de Entierro -->
+      <div class="mb-4">
+        <span class="inline-block bg-[#f0ece4] text-gray-800 font-semibold px-3 py-1 rounded mb-3">
+          Modo de Entierro
+        </span>
+
+        <div class="flex flex-wrap gap-4 text-sm text-gray-800">
+
+          <!-- Primario / Secundario -->
+          <div class="border border-gray-300 rounded-md p-3 flex items-center gap-4">
+            <label class="inline-flex items-center">
+              <input type="checkbox" name="entierro_primario" class="h-4 w-4 text-blue-600">
+              <span class="ml-2">Primario</span>
+            </label>
+            <label class="inline-flex items-center">
+              <input type="checkbox" name="entierro_secundario" class="h-4 w-4 text-blue-600">
+              <span class="ml-2">Secundario</span>
+            </label>
+          </div>
+
+          <!-- Directo / Indirecto -->
+          <div class="border border-gray-300 rounded-md p-3 flex items-center gap-4">
+            <label class="inline-flex items-center">
+              <input type="checkbox" name="entierro_directo" class="h-4 w-4 text-blue-600">
+              <span class="ml-2">Directo</span>
+            </label>
+            <label class="inline-flex items-center">
+              <input type="checkbox" name="entierro_indirecto" class="h-4 w-4 text-blue-600">
+              <span class="ml-2">Indirecto</span>
+            </label>
+          </div>
+
+          <!-- Con / Sin estructura -->
+          <div class="border border-gray-300 rounded-md p-3 flex items-center gap-4">
+            <label class="inline-flex items-center">
+              <input type="checkbox" name="estructura_presente" class="h-4 w-4 text-blue-600">
+              <span class="ml-2">Con estructura</span>
+            </label>
+            <label class="inline-flex items-center">
+              <input type="checkbox" name="estructura_ausente" class="h-4 w-4 text-blue-600">
+              <span class="ml-2">Sin estructura</span>
+            </label>
+          </div>
+
+          <!-- Individual / Múltiple -->
+          <div class="border border-gray-300 rounded-md p-3 flex items-center gap-4">
+            <label class="inline-flex items-center">
+              <input type="checkbox" name="individual" class="h-4 w-4 text-blue-600">
+              <span class="ml-2">Individual</span>
+            </label>
+            <label class="inline-flex items-center">
+              <input type="checkbox" name="multiple" class="h-4 w-4 text-blue-600">
+              <span class="ml-2">Múltiple</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Descripción -->
+      <div class="mb-6">
+        <label for="descripcion_contexto" class="block text-sm font-medium text-gray-700 mb-1">
+          Descripción
+        </label>
+        <textarea name="descripcion_contexto" id="descripcion_contexto" rows="3"
+          class="block w-full border border-gray-300 rounded-md p-2"></textarea>
+      </div>
+
+      <!-- Acompañamiento -->
+      <div class="mb-6">
+        <span class="inline-block bg-[#f0ece4] text-gray-800 font-semibold px-3 py-1 rounded mb-2">
+          Acompañamiento (FUR)
+        </span>
+        <textarea name="acompanamiento" id="acompanamiento" rows="3"
+          class="block w-full border border-gray-300 rounded-md p-2 mt-1"></textarea>
+      </div>
+
+      <!-- Adscripción cultural -->
+      <div>
+        <span class="inline-block bg-[#f0ece4] text-gray-800 font-semibold px-3 py-1 rounded mb-2">
+          Adscripción Cultural / Cronología
+        </span>
+        <textarea name="adscripcion" id="adscripcion" rows="3"
+          class="block w-full border border-gray-300 rounded-md p-2 mt-1"></textarea>
+      </div>
+    </details>
+
+    <!-- Bloque 5. Procedencia -->
+    <details class="w-[95%] mx-auto bg-white p-6 rounded-lg shadow border mb-0">
+      <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+        📌 V. Procedencia
+      </summary>
+
+      <hr class="my-3">
+
+      <!-- Campos de ubicación -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-gray-800">
+        <div>
+          <label for="pais" class="block font-medium mb-1">País *</label>
+          <input type="text" id="pais" name="pais" class="block w-full border border-gray-300 rounded-md p-2">
+        </div>
+
+        <div>
+          <label for="provincia" class="block font-medium mb-1">Provincia</label>
+          <input list="lista_provincias" id="provincia" name="provincia"
+            placeholder="Escriba o seleccione una provincia" class="block w-full border border-gray-300 rounded-md p-2">
+
+          <datalist id="lista_provincias">
+            <option value="Buenos Aires">
+            <option value="Catamarca">
+            <option value="Chaco">
+            <option value="Chubut">
+            <option value="Córdoba">
+            <option value="Corrientes">
+            <option value="Entre Ríos">
+            <option value="Formosa">
+            <option value="Jujuy">
+            <option value="La Pampa">
+            <option value="La Rioja">
+            <option value="Mendoza">
+            <option value="Misiones">
+            <option value="Neuquén">
+            <option value="Río Negro">
+            <option value="Salta">
+            <option value="San Juan">
+            <option value="San Luis">
+            <option value="Santa Cruz">
+            <option value="Santa Fe">
+            <option value="Santiago del Estero">
+            <option value="Tierra del Fuego">
+            <option value="Tucumán">
+            <option value="Ciudad Autónoma de Buenos Aires">
+          </datalist>
+        </div>
+
+        <div>
+          <label for="departamento" class="block font-medium mb-1">Departamento</label>
+          <input type="text" id="departamento" name="departamento"
+            class="block w-full border border-gray-300 rounded-md p-2">
+        </div>
+
+        <div>
+          <label for="localidad" class="block font-medium mb-1">Localidad</label>
+          <input type="text" id="localidad" name="localidad" class="block w-full border border-gray-300 rounded-md p-2">
+        </div>
+
+        <div>
+          <label for="yacimiento" class="block font-medium mb-1">Yacimiento / Sitio Arqueológico</label>
+          <input type="text" id="yacimiento" name="yacimiento"
+            class="block w-full border border-gray-300 rounded-md p-2">
+        </div>
+      </div>
+
+      <!-- Contexto del hallazgo -->
+      <div class="mt-6">
+        <span class="inline-block bg-[#f0ece4] text-gray-800 font-semibold px-3 py-1 rounded mb-3">
+          Contexto del hallazgo
+        </span>
+
+        <div class="flex flex-wrap justify-between text-sm text-gray-800 gap-x-6">
+          <label class="inline-flex items-center">
+            <input type="checkbox" name="hallazgo_investigacion" class="h-4 w-4 text-blue-600">
+            <span class="ml-2">Investigación</span>
+          </label>
+
+          <label class="inline-flex items-center">
+            <input type="checkbox" name="hallazgo_rescate" class="h-4 w-4 text-blue-600">
+            <span class="ml-2">Rescate</span>
+          </label>
+
+          <label class="inline-flex items-center">
+            <input type="checkbox" name="hallazgo_saqueo" class="h-4 w-4 text-blue-600">
+            <span class="ml-2">Saqueo</span>
+          </label>
+
+          <label class="inline-flex items-center">
+            <input type="checkbox" name="hallazgo_desconocido" class="h-4 w-4 text-blue-600">
+            <span class="ml-2">Desconocido</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Observaciones -->
+      <div class="mt-6">
+        <label for="observaciones_procedencia" class="block text-sm font-medium text-gray-700 mb-1">
+          Observaciones
+        </label>
+        <textarea name="observaciones_procedencia" id="observaciones_procedencia" rows="3"
+          class="block w-full border border-gray-300 rounded-md p-2"></textarea>
+      </div>
+    </details>
+
+    <!-- Bloque 6. Depósito -->
+    <details class="w-[95%] mx-auto bg-white p-6 rounded-lg shadow border mb-0">
+      <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+        🏛️ VI. Depósito
+      </summary>
+
+      <hr class="my-3">
+
+      <!-- Campos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-gray-800">
+        <div>
+          <label for="deposito_nombre" class="block font-medium mb-1">Nombre *</label>
+          <input type="text" id="deposito_nombre" name="deposito_nombre"
+            class="block w-full border border-gray-300 rounded-md p-2">
+        </div>
+
+        <div>
+          <label for="deposito_direccion" class="block font-medium mb-1">Dirección *</label>
+          <input type="text" id="deposito_direccion" name="deposito_direccion"
+            class="block w-full border border-gray-300 rounded-md p-2">
+        </div>
+
+        <div>
+          <label for="provincia" class="block font-medium mb-1">Provincia</label>
+           <input list="lista_provincias_deposito" id="deposito_provincia" name="deposito_provincia"
+            placeholder="Escriba o seleccione una provincia" class="block w-full border border-gray-300 rounded-md p-2">
+
+           <datalist id="lista_provincias_deposito">
+            <option value="Buenos Aires">
+            <option value="Catamarca">
+            <option value="Chaco">
+            <option value="Chubut">
+            <option value="Córdoba">
+            <option value="Corrientes">
+            <option value="Entre Ríos">
+            <option value="Formosa">
+            <option value="Jujuy">
+            <option value="La Pampa">
+            <option value="La Rioja">
+            <option value="Mendoza">
+            <option value="Misiones">
+            <option value="Neuquén">
+            <option value="Río Negro">
+            <option value="Salta">
+            <option value="San Juan">
+            <option value="San Luis">
+            <option value="Santa Cruz">
+            <option value="Santa Fe">
+            <option value="Santiago del Estero">
+            <option value="Tierra del Fuego">
+            <option value="Tucumán">
+            <option value="Ciudad Autónoma de Buenos Aires">
+          </datalist>
+        </div>
+      </div>
+    </details>
+
+    <!-- Bloque 7. Registro -->
+    <details class="w-[95%] mx-auto bg-white p-6 rounded-lg shadow border mb-0">
+      <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+        🗃️ VII. Registro
+      </summary>
+
+      <hr class="my-3">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-gray-800">
+
+        <div>
+          <label for="registro_nombre" class="block font-medium mb-1">Nombre y Apellido</label>
+          <input type="text" id="registro_nombre" name="registro_nombre"
+            class="block w-full border border-gray-300 rounded-md p-2">
+        </div>
+
+        <div>
+          <label for="registro_dni" class="block font-medium mb-1">DNI</label>
+          <input type="text" id="registro_dni" name="registro_dni"
+            class="block w-full border border-gray-300 rounded-md p-2">
+        </div>
+
+        <div>
+          <label for="registro_fecha" class="block font-medium mb-1">Fecha</label>
+          <input type="date" id="registro_fecha" name="registro_fecha"
+            class="block w-full border border-gray-300 rounded-md p-2">
+        </div>
+
+        <div class="col-span-full">
+          <label for="registro_observaciones" class="block font-medium mb-1">Observaciones</label>
+          <textarea id="registro_observaciones" name="registro_observaciones" rows="3"
+            class="block w-full border border-gray-300 rounded-md p-2"></textarea>
+        </div>
+
+
+      </div>
+      <!-- BOTÓN -->
+      <div class="pt-4 flex justify-center">
+  <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+    Guardar ficha
+  </button>
+</div>
+    </details>
+      
+
+  </form>
+</div>
+{% endblock %}

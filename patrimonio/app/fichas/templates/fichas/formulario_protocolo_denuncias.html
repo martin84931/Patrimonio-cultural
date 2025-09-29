@@ -1,0 +1,168 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  body {
+      height: 100%;
+  margin: 0;
+  padding: 0;
+  background-image: url("{% static 'img/antropologia.jpg' %}");
+  background-repeat: repeat;       /* Esto hace que la imagen se repita horizontal y verticalmente */
+  background-position: top left;   /* Opcional, para que la imagen empiece a repetirse desde arriba a la izquierda */
+  background-size: cover;            /* Así la imagen mantiene su tamaño original y se repite */
+  background-color: #f0f0f0;       /* Pone un color de fondo si la imagen no alcanza (opcional) */
+}
+  .coleccion-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #d1d5db; /* gray-300 */
+  }
+  .coleccion-nombre {
+    white-space: nowrap;
+    overflow: visible;
+  }
+</style>
+
+<div class="min-h-screen bg-black bg-opacity-50">
+
+  <!-- Header con título -->
+  <header class="py-5 bg-red-400">
+    <div class="max-w-[90%] mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <ion-icon name="arrow-back-outline" class="text-2xl text-white"></ion-icon>
+        <a href="{% url 'fichas:seleccionar_tipo_ficha' %}" class="text-white font-semibold pb-1 border-b border-red-400 hover:border-black">Volver atrás</a>
+      </div>
+      <h3 class="text-5xl text-center text-white font-bold">Antropología</h3>
+      <div></div>
+    </div>
+  </header>
+ <!-- Botón Volver al menú (idéntico al de formulario.html) -->
+<div class="flex justify-end mb-2">
+  
+</div>
+
+
+
+
+    {% if form.errors %}
+      <div class="bg-red-100 border border-red-400 text-red-700 p-4 mb-4 rounded">
+        <h3 class="font-bold mb-2">Errores en el formulario:</h3>
+        <ul>
+          {% for field in form %}
+            {% for error in field.errors %}
+              <li>{{ field.label }}: {{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+  
+     <form method="post" enctype="multipart/form-data" class="space-y-6">
+  {% csrf_token %}
+
+ <input type="hidden" name="ficha_id" value="{{ ficha_madre.id }}">
+
+ <details  class="max-w-6xl w-full mx-auto my-6 border rounded-lg shadow">
+  <summary class="bg-blue-200 text-black px-4 py-3 rounded-t font-semibold text-lg cursor-pointer">
+      Protocolo de Denuncia
+    </summary>
+
+    <div class="p-6 bg-white bg-opacity-80 rounded-b-lg">
+
+
+    <!-- Título principal de la ficha -->
+    <h1 class="text-2xl font-bold text-gray-900 mb-4">
+        Protocolo para tramitar denuncia de hallazgos de materiales de valor patrimonial
+    </h1>
+
+    <div open class="bg-blue-200 rounded-md shadow-md p-4">
+        <div class="cursor-pointer font-semibold text-lg">DIRECCIÓN GENERAL DE PATRIMONIO CULTURAL</div>
+
+        <div class="mt-4 space-y-6">
+
+            <!-- Información del denunciante -->
+            <div class="space-y-2">
+                <p class="text-sm font-medium text-gray-700">Información personal del denunciante: (*) Campos obligatorios</p>
+
+                <div>
+                    <p class="text-sm text-gray-800">Nombre y Apellido (*)</p>
+                    <input type="text" class="w-full rounded-md p-2 border border-gray-300" required>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-800">Domicilio (*)</p>
+                    <input type="text" class="w-full rounded-md p-2 border border-gray-300" required>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-800">Dirección de e-mail</p>
+                    <input type="email" class="w-full rounded-md p-2 border border-gray-300">
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-800">Teléfono de contacto (*)</p>
+                    <input type="tel" class="w-full rounded-md p-2 border border-gray-300" required>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-800">Fecha de la denuncia (*)</p>
+                    <input type="date" class="w-full rounded-md p-2 border border-gray-300" required>
+                </div>
+            </div>
+
+            <!-- Información del material encontrado -->
+            <div class="space-y-2">
+                <p class="text-sm font-medium text-gray-700">Información del material encontrado</p>
+
+                <div>
+                    <p class="text-sm text-gray-800">1. Lugar donde se produjo el hallazgo y descripción del material (*)</p>
+                    <textarea class="w-full rounded-md p-2 border border-gray-300" rows="3" required></textarea>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-800">2. Información georreferenciada: copie la ubicación suministrada a través del icono</p>
+                    <textarea class="w-full rounded-md p-2 border border-gray-300" rows="2"></textarea>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-800">3. Breve descripción de los hechos que condujeron al descubrimiento</p>
+                    <textarea class="w-full rounded-md p-2 border border-gray-300" rows="3"></textarea>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-800">4. Adjunte al menos una (1) fotografía de los restos encontrados (*)</p>
+                    <input type="file" class="w-full" required>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-800">5. Otra información que considere de interés</p>
+                    <textarea class="w-full rounded-md p-2 border border-gray-300" rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- Declaración -->
+            <div class="space-y-2">
+                <p class="text-sm font-medium text-gray-700">Declaración</p>
+                <p class="text-sm text-gray-800">Declaro que la información contenida en este documento es precisa, verídica, y comprobable.</p>
+
+                <div>
+                    <p class="text-sm text-gray-800 mt-4">_____________________</p>
+                    <p class="text-sm text-gray-800">Firma del denunciante</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+

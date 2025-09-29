@@ -1,0 +1,804 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-image: url("{% static 'img/antropologia.jpg' %}");
+    background-repeat: repeat;
+    /* Esto hace que la imagen se repita horizontal y verticalmente */
+    background-position: top left;
+    /* Opcional, para que la imagen empiece a repetirse desde arriba a la izquierda */
+    background-size: cover;
+    /* Así la imagen mantiene su tamaño original y se repite */
+    background-color: #f0f0f0;
+    /* Pone un color de fondo si la imagen no alcanza (opcional) */
+  }
+
+  .coleccion-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #d1d5db;
+    /* gray-300 */
+  }
+
+  .coleccion-nombre {
+    white-space: nowrap;
+    overflow: visible;
+  }
+</style>
+
+<div class="min-h-screen bg-black bg-opacity-50">
+
+  <!-- Header con título -->
+  <header class="py-5 bg-red-400">
+    <div class="max-w-[90%] mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <ion-icon name="arrow-back-outline" class="text-2xl text-white"></ion-icon>
+        <a href="{% url 'fichas:seleccionar_tipo_ficha' ficha_madre.id %}">
+
+      <a class="text-white font-semibold pb-1 border-b border-red-400 hover:border-black">Volver atrás</a>
+      </div>
+      <h3 class="text-5xl text-center text-white font-bold">Antropología</h3>
+      <div></div>
+    </div>
+  </header>
+  <!-- Botón Volver al menú (idéntico al de formulario.html) -->
+  <div class="flex justify-end mb-2">
+
+  </div>
+
+
+
+
+  {% if form.errors %}
+  <div class="bg-red-100 border border-red-400 text-red-700 p-4 mb-4 rounded">
+    <h3 class="font-bold mb-2">Errores en el formulario:</h3>
+    <ul>
+      {% for field in form %}
+      {% for error in field.errors %}
+      <li>{{ field.label }}: {{ error }}</li>
+      {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+
+  <form method="post" enctype="multipart/form-data" class="space-y-6">
+    {% csrf_token %}
+
+
+     <input type="hidden" name="ficha_id" value="{{ ficha_madre.id }}">
+
+  <!-- Ficha completa -->
+  
+   
+  <details open class="max-w-6xl w-full mx-auto my-6 border rounded-lg shadow">
+  <summary class="bg-[#d2b48c] text-black px-4 py-3 rounded-t font-semibold text-lg cursor-pointer">
+      🦴 Yacimiento
+    </summary>
+
+   <div class="p-6 bg-white bg-opacity-80 rounded-b-lg">
+
+      <!-- Encabezado institucional (bloque marron) -->
+
+  
+
+      <div class=" bg-yellow-700 text-white rounded-t-lg px-6 py-4 mt-6 shadow">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center">
+          <!-- Columna izquierda -->
+          <div class="mb-4 md:mb-0">
+            <h2 class="text-lg font-bold">ReNYCOA</h2>
+            <p class="text-sm leading-tight">Registro Nacional de Yacimientos,<br>Colecciones y Objetos
+              Arqueológicos</p>
+          </div>
+
+          <!-- Columna centro -->
+          <div class="text-center">
+            <h1 class="text-2xl font-extrabold uppercase tracking-widest">Ficha única para registro</h1>
+            <h2 class="text-lg font-semibold mt-1 uppercase">Yacimiento</h2>
+          </div>
+
+          <!-- Columna derecha -->
+          <div class="text-white">
+            <p class="text-sm font-semibold mb-1">N° de identificación</p>
+
+            <label for="sigla" class="block text-sm">Sigla *</label>
+            <input type="text" name="sigla" id="sigla"
+              class="mt-1 mb-2 block w-full rounded-md border border-gray-300 text-black p-2">
+
+            <label for="coleccion_inventario" class="block text-sm">Colección / Inventario *</label>
+            <input type="text" name="coleccion_inventario" id="coleccion_inventario"
+              class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Bloque de fotos -->
+
+      <div class=" bg-gray-200 p-6 rounded-b-lg  border-t-0">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <div>
+            <label for="foto_1" class="block text-sm font-medium text-gray-700 mb-1">Foto 1</label>
+            <input type="file" name="foto_1" id="foto_1" class="…">
+          </div>
+
+          <div>
+            <label for="foto_2" class="block text-sm font-medium text-gray-700 mb-1">Foto 2</label>
+            <input type="file" name="foto_2" id="foto_2" class="…">
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <!-- Bloque II: Localización (pegado al bloque anterior) -->
+
+      
+      <details open class=" bg-gray-200 p-6 rounded-lg  border-t-0">
+        <summary class="bg-[#d2b48c] text-black px-4 py-2 rounded font-semibold text-lg cursor-pointer">
+          🗺️ II. Localización
+        </summary>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+
+          <!-- Provincia -->
+          <div>
+            <label for="provincia" class="block text-sm font-medium text-gray-700">Provincia *</label>
+            <select name="provincia" id="provincia"
+              class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+              <option value="" selected disabled>Seleccione una provincia</option>
+              <option value="Buenos Aires">Buenos Aires</option>
+              <option value="Catamarca">Catamarca</option>
+              <option value="Chaco">Chaco</option>
+              <option value="Chubut">Chubut</option>
+              <option value="Córdoba">Córdoba</option>
+              <option value="Corrientes">Corrientes</option>
+              <option value="Entre Ríos">Entre Ríos</option>
+              <option value="Formosa">Formosa</option>
+              <option value="Jujuy">Jujuy</option>
+              <option value="La Pampa">La Pampa</option>
+              <option value="La Rioja">La Rioja</option>
+              <option value="Mendoza">Mendoza</option>
+              <option value="Misiones">Misiones</option>
+              <option value="Neuquén">Neuquén</option>
+              <option value="Río Negro">Río Negro</option>
+              <option value="Salta">Salta</option>
+              <option value="San Juan">San Juan</option>
+              <option value="San Luis">San Luis</option>
+              <option value="Santa Cruz">Santa Cruz</option>
+              <option value="Santa Fe">Santa Fe</option>
+              <option value="Santiago del Estero">Santiago del Estero</option>
+              <option value="Tierra del Fuego">Tierra del Fuego</option>
+              <option value="Tucumán">Tucumán</option>
+              <option value="Ciudad Autónoma de Buenos Aires">Ciudad Autónoma de Buenos Aires</option>
+            </select>
+          </div>
+
+          <!-- Departamento -->
+          <div>
+            <label for="departamento" class="block text-sm font-medium text-gray-700">Departamento</label>
+            <input type="text" name="departamento" id="departamento"
+              class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+          </div>
+
+          <!-- Localidad -->
+          <div>
+            <label for="localidad" class="block text-sm font-medium text-gray-700">Localidad</label>
+            <input type="text" name="localidad" id="localidad"
+              class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+          </div>
+        </div>
+
+        <!-- Paraje/Lugar -->
+        <div class="mt-4">
+          <label for="paraje" class="block text-sm font-medium text-gray-700">Paraje / Lugar</label>
+          <input type="text" name="paraje" id="paraje"
+            class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+        </div>
+        <hr class="my-3">
+
+        <!-- 2. coordenadas georaficas-->
+       
+          <span class="inline-block bg-[#f0ece4] text-gray-800 font-semibold px-3 py-1 rounded mb-3">
+            Coordenadas Geograficas
+          </span>
+          <!-- Coordenadas y Cartografía -->
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Latitud -->
+            <div>
+              <label for="latitud" class="block text-sm font-medium text-gray-700">Latitud</label>
+              <input type="text" name="latitud" id="latitud"
+                class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+            </div>
+
+            <!-- Altitud -->
+            <div>
+              <label for="altitud" class="block text-sm font-medium text-gray-700">Altitud</label>
+              <input type="text" name="altitud" id="altitud"
+                class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+            </div>
+
+            <!-- Longitud -->
+            <div>
+              <label for="longitud" class="block text-sm font-medium text-gray-700">Longitud</label>
+              <input type="text" name="longitud" id="longitud"
+                class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+            </div>
+
+            <!-- Carta IGN -->
+            <div>
+              <label for="carta_ign" class="block text-sm font-medium text-gray-700">Carta IGM</label>
+              <input type="text" name="carta_ign" id="carta_ign"
+                class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+            </div>
+
+            <!-- Datum -->
+            <div>
+              <label for="datum" class="block text-sm font-medium text-gray-700">Datum</label>
+              <input type="text" name="datum" id="datum"
+                class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+            </div>
+
+            <!-- Plano Catastral -->
+            <div>
+              <label for="plano_catastral" class="block text-sm font-medium text-gray-700">Plano
+                Catastral</label>
+              <input type="text" name="plano_catastral" id="plano_catastral"
+                class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+            </div>
+          </div>
+
+          <!-- Croquis de ubicación -->
+          <div class="relative overflow-hidden">
+            <label for="croquis" class="block text-sm font-medium text-gray-700">Plano / Croquis de
+              ubicación</label>
+            <input type="file" id="croquis" name="croquis" class="mt-1 block w-full file-input">
+          </div>
+          <div>
+            <label for="foto_1" class="block text-sm font-medium text-gray-700 mb-1"></label>
+            <input type="file" name="foto_1" id="foto_1" accept="image/*"
+              class="block w-full border border-gray-300 rounded-md shadow-sm p-0">
+          </div>
+
+      </details>
+
+
+      <!-- 📋 II. Información Técnica -->
+      <details class=" bg-gray-200 p-6 rounded-lg mb-0">
+        <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+          📋 II. Información Técnica
+        </summary>
+
+        <hr class="my-2">
+
+        <!-- Subtítulo solo sombreado -->
+        <h3 class="inline-block bg-[#f0ece4] px-3 py-1 rounded text-base font-semibold text-gray-800 mb-4">
+          🏕️ Tipo de sitio
+        </h3>
+
+        <!-- Checkboxes -->
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+          <!-- Checkbox: Cielo abierto -->
+          <div class="flex items-center">
+            <input id="tipo_cielo_abierto" name="tipo_sitio" type="checkbox" value="Cielo abierto"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="tipo_cielo_abierto" class="ml-2 text-sm text-gray-700">Cielo abierto</label>
+          </div>
+
+          <!-- Checkbox: Cielo cerrado -->
+          <div class="flex items-center">
+            <input id="tipo_cielo_cerrado" name="tipo_sitio" type="checkbox" value="Cielo cerrado"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="tipo_cielo_cerrado" class="ml-2 text-sm text-gray-700">Abrigo rocoso</label>
+          </div>
+
+          <!-- Checkbox: Subacuático -->
+          <div class="flex items-center">
+            <input id="tipo_subacuatico" name="tipo_sitio" type="checkbox" value="Subacuático"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="tipo_subacuatico" class="ml-2 text-sm text-gray-700">Subacuático</label>
+          </div>
+        </div>
+
+        <!-- Subtítulo con fondo -->
+        <h3 class="inline-block bg-[#f0ece4] px-3 py-1 rounded text-base font-semibold text-gray-800 mt-4 mb-4">
+          🧩 Función inferida
+        </h3>
+
+        <!-- Checkboxes -->
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+          <!-- Habitacional -->
+          <div class="flex items-center">
+            <input id="funcion_habitacional" name="funcion_inferida" type="checkbox" value="Habitacional"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="funcion_habitacional" class="ml-2 text-sm text-gray-700">Habitacional</label>
+          </div>
+
+          <!-- Funeraria -->
+          <div class="flex items-center">
+            <input id="funcion_funeraria" name="funcion_inferida" type="checkbox" value="Funeraria"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="funcion_funeraria" class="ml-2 text-sm text-gray-700">Funeraria</label>
+          </div>
+
+          <!-- Ritual -->
+          <div class="flex items-center">
+            <input id="funcion_agricola" name="funcion_inferida" type="checkbox" value="Ritual"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="funcion_agricola" class="ml-2 text-sm text-gray-700">Agricola</label>
+          </div>
+
+          <!-- Taller -->
+          <div class="flex items-center">
+            <input id="funcion_almacenaje" name="funcion_inferida" type="checkbox" value="Almacenaje"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="funcion_almacenaje" class="ml-2 text-sm text-gray-700">Almacenaje</label>
+          </div>
+
+          <div class="flex items-center">
+            <input id="funcion_vial" name="funcion_inferida" type="checkbox" value="Vial"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="funcion_vial" class="ml-2 text-sm text-gray-700">Vial</label>
+          </div>
+
+          <div class="flex items-center">
+            <input id="funcion_camp" name="funcion_inferida" type="checkbox" value="Camp. Base/Act. Múltiples"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="funcion_camp" class="ml-2 text-sm text-gray-700">Camp. Base/Act. Múltiples</label>
+          </div>
+
+        </div>
+
+
+
+
+        <hr class="my-2">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-6">
+          <!-- Taller -->
+          <div class="flex items-center">
+            <input id="funcion_taller" name="funcion_inferida" type="checkbox" value="Taller"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="funcion_taller" class="ml-2 text-sm text-gray-700">Taller </label>
+          </div>
+
+
+
+          <!-- Cantera -->
+          <div class="flex items-center">
+            <input id="funcion_cantera" name="funcion_inferida" type="checkbox" value="Cantera"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="funcion_cantera" class="ml-2 text-sm text-gray-700">Cantera</label>
+          </div>
+
+          <!-- Parapeto -->
+          <div class="flex items-center">
+            <input id="funcion_parapeto" name="funcion_inferida" type="checkbox" value="Parapeto"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="funcion_parapeto" class="ml-2 text-sm text-gray-700">Parapeto</label>
+          </div>
+
+          <!-- Ritual -->
+          <div class="flex items-center">
+            <input id="funcion_ritual" name="funcion_inferida" type="checkbox" value="Ritual"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="funcion_ritual" class="ml-2 text-sm text-gray-700">Ritual</label>
+          </div>
+
+          <!-- Embarcacion -->
+          <div class="flex items-center">
+            <input id="funcion_embarcacion" name="funcion_inferida" type="checkbox" value="Embarcacion"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="funcion_embarcacion" class="ml-2 text-sm text-gray-700">Embarcacion</label>
+          </div>
+
+
+          <!-- Campo "Otros" como input de texto -->
+          <div class="flex items-center mt-2">
+            <label for="funcion_otro" class="text-sm font-medium text-gray-700 mr-2">
+              Otro :
+            </label>
+            <input id="funcion_otro" name="funcion_otro" type="text"
+              class="rounded-md border border-gray-300 text-black p-2" placeholder="Especifique otra función">
+          </div>
+
+
+          <!-- Superficie estimada y plano del sitio -->
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="superficie" class="block text-sm font-medium text-gray-700">Superficie estimada (m²)</label>
+              <input id="superficie" name="superficie" type="number"
+                class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2"
+                placeholder="Ingrese superficie en m²">
+            </div>
+            <div>
+              <label for="plano_sitio" class="block text-sm font-medium text-gray-700">Plano del sitio</label>
+              <input id="plano_sitio" name="plano_sitio" type="file"
+                class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2">
+            </div>
+          </div>
+
+          <!-- 🏺 Adscripción cultural / temporal -->
+          <h3 class="inline-block ] px-3 py-1 rounded text-base font-semibold text-gray-800 mt-2 mb-2">
+            Adscripción cultural / temporal
+          </h3>
+          <div>
+
+            <input type="text" name="adscripcion" id="adscripcion"
+              class="mt-1 block w-full rounded-md border border-gray-300 text-black p-2"
+              placeholder="Ejemplo: Cultura Aguada – Periodo Medio">
+
+
+          </div>
+
+        </div>
+
+        <!-- 🪨 Material -->
+        <div>
+          <h3
+            class="inline-block bg-[#f0ece4] px-3 py-1 rounded text-base font-semibold text-gray-800 mt-4 mb-4 text-left">
+            🪨 Material
+          </h3>
+
+          <div class="grid grid-cols-5 gap-x-2 gap-y-2 mb-4">
+            <!-- Fila 1 -->
+            <div class="flex items-center space-x-1">
+              <input id="material_ceramica" name="material" type="checkbox" value="Cerámica"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="material_ceramica" class="text-sm text-gray-700">Cerámica</label>
+            </div>
+            <div class="flex items-center space-x-1">
+              <input id="material_rhumano" name="material" type="checkbox" value="R. humano"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="material_rhumano" class="text-sm text-gray-700">R. humano</label>
+            </div>
+            <div class="flex items-center space-x-1">
+              <input id="material_metal" name="material" type="checkbox" value="Metal"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="material_metal" class="text-sm text-gray-700">Metal</label>
+            </div>
+            <div class="flex items-center space-x-1">
+              <input id="material_molienda" name="material" type="checkbox" value="Molienda"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="material_molienda" class="text-sm text-gray-700">Molienda</label>
+            </div>
+            <div class="flex items-center space-x-1">
+              <input id="material_vidrio" name="material" type="checkbox" value="Vidrio"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="material_vidrio" class="text-sm text-gray-700">Vidrio</label>
+            </div>
+
+            <!-- Fila 2 -->
+            <div class="flex items-center space-x-1">
+              <input id="material_litico" name="material" type="checkbox" value="Lítico"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="material_litico" class="text-sm text-gray-700">Lítico</label>
+            </div>
+            <div class="flex items-center space-x-1">
+              <input id="material_carbon" name="material" type="checkbox" value="Carbón"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="material_carbon" class="text-sm text-gray-700">Carbón</label>
+            </div>
+            <div class="flex items-center space-x-1">
+              <input id="material_loza" name="material" type="checkbox" value="Loza"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="material_loza" class="text-sm text-gray-700">Loza</label>
+            </div>
+            <div class="flex items-center space-x-1">
+              <input id="material_textil" name="material" type="checkbox" value="Textil"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="material_textil" class="text-sm text-gray-700">Textil</label>
+            </div>
+            <div class="flex items-center space-x-1">
+              <input id="material_oseo_animal" name="material" type="checkbox" value="Óseo animal"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="material_oseo_animal" class="text-sm text-gray-700">Óseo animal</label>
+            </div>
+          </div>
+
+          <!-- Tercera fila: Otro (fuera del grid) -->
+          <div class="flex items-center space-x-1">
+            <label for="material_otro" class="block text-sm font-medium text-gray-700">Otros</label>
+            <input id="material_otro" name="material_otro" type="text"
+              class="mt-1 block w-full rounded-md border border-gray-300 text-black p-1"
+              placeholder="Especifique otro material">
+          </div>
+
+        </div>
+
+        <!-- 🪨 Representaciones Rupestres -->
+        <div>
+          <h3
+            class="inline-block bg-[#f0ece4] px-3 py-1 rounded text-base font-semibold text-gray-800 mt-4 mb-4 text-left">
+            🪨 Representaciones Rupestres
+          </h3>
+
+          <div class="grid grid-cols-5 gap-x-2 gap-y-2 mb-4">
+            <!-- Fila 1 -->
+            <div class="flex items-center space-x-1">
+              <input id="representaciones_ru_pintura" name="representaciones_ru" type="checkbox" value="Pintura"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="representaciones_ru_pintura" class="text-sm text-gray-700">Pintura</label>
+            </div>
+            <div class="flex items-center space-x-1">
+              <input id="representaciones_ru_grabado" name="representaciones_ru" type="checkbox" value="Grabado"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="representaciones_ru_grabado" class="text-sm text-gray-700">Grabado</label>
+            </div>
+            <div class="flex items-center space-x-1">
+              <input id="representaciones_ru_geoglifo" name="representaciones_ru" type="checkbox" value="Geoglifo"
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+              <label for="representaciones_ru_geoglifo" class="text-sm text-gray-700">Geoglifo</label>
+            </div>
+
+            <div class="flex items-center">
+              <label for="representaciones_ru_otros" class="text-sm font-medium text-gray-700 mr-2">
+                Otros :
+              </label>
+              <input id="representaciones_ru_otros" name="representaciones_ru_otros" type="text"
+                class="rounded-md border border-gray-300 text-black p-1" placeholder="Especifique representacion">
+            </div>
+
+          </div>
+
+      </details>
+
+
+      <!--Bloque III 🛠️ Tareas realizadas -->
+      <details class=" bg-gray-200 p-6 rounded-lg mb-0">
+        <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+          🛠️ Tareas realizadas
+        </summary>
+
+        <!-- Primera fila -->
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4 mb-4 mt-4">
+          <div class="flex items-center">
+            <input id="tarea_relevamiento" name="tareas" type="checkbox" value="Relevamiento"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="tarea_relevamiento" class="ml-2 text-sm text-gray-700">Relevamiento</label>
+          </div>
+          <div class="flex items-center">
+            <input id="tarea_recoleccion" name="tareas" type="checkbox" value="Recolección de superficie"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="tarea_recoleccion" class="ml-2 text-sm text-gray-700">Recolección de superficie</label>
+          </div>
+          <div class="flex items-center">
+            <input id="tarea_sondeos" name="tareas" type="checkbox" value="Sondeos"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="tarea_sondeos" class="ml-2 text-sm text-gray-700">Sondeos</label>
+          </div>
+          <div class="flex items-center">
+            <input id="tarea_excavaciones" name="tareas" type="checkbox" value="Excavaciones"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="tarea_excavaciones" class="ml-2 text-sm text-gray-700">Excavaciones</label>
+          </div>
+        </div>
+
+
+        <!-- Segunda fila -->
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4 mb-4">
+          <div class="flex items-center">
+            <input id="tarea_reconstruccion" name="tareas" type="checkbox" value="Reconstrucción"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="tarea_reconstruccion" class="ml-2 text-sm text-gray-700">Reconstrucción</label>
+          </div>
+          <div class="flex items-center">
+            <input id="tarea_puesta_valor" name="tareas" type="checkbox" value="Puesta en valor"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="tarea_puesta_valor" class="ml-2 text-sm text-gray-700">Puesta en valor</label>
+          </div>
+          <div class="flex items-center">
+            <input id="tarea_proteccion" name="tareas" type="checkbox" value="Protección"
+              class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+            <label for="tarea_proteccion" class="ml-2 text-sm text-gray-700">Protección</label>
+          </div>
+          <!-- Otro con input en línea -->
+          <div class="flex items-center">
+            <label for="tarea_otro" class="text-sm text-gray-700 mr-2">Otro (especifique):</label>
+            <input id="tarea_otro" name="tarea_otro" type="text"
+              class="block rounded-md border border-gray-300 text-black p-1 w-40" placeholder="Ingrese texto">
+          </div>
+        </div>
+
+
+        <!-- Tercera fila: Comentario -->
+        <div class="mt-4">
+          <label for="tarea_comentario" class="block text-sm font-medium text-gray-700 mb-1">Comentario</label>
+          <textarea id="tarea_comentario" name="tarea_comentario" rows="3"
+            class="block w-full border border-gray-300 rounded-md p-2"></textarea>
+        </div>
+      </details>
+
+
+      <!--Bloque IV-->
+      <!-- 🌱 Impacto y Conservación -->
+      <details class=" bg-gray-200 p-6 rounded-lg mb-0">
+        <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+          🌱 Impacto y Conservación
+        </summary>
+
+        <hr class="my-2">
+
+        <!-- Primera fila: Riesgo cultural y ambiental -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+          <!-- Riesgo de impacto cultural -->
+          <div>
+            <h3 class="inline-block bg-[#f0ece4] px-3 py-1 rounded text-base font-semibold text-gray-800 mb-2">
+              Riesgo de impacto cultural
+            </h3>
+            <div class="flex items-center gap-4 mt-1 text-sm text-gray-700">
+              <label class="inline-flex items-center">
+                <input type="radio" name="riesgo_cultural" value="Alto" class="h-4 w-4 text-blue-600">
+                <span class="ml-1">Alto</span>
+              </label>
+              <label class="inline-flex items-center">
+                <input type="radio" name="riesgo_cultural" value="Medio" class="h-4 w-4 text-blue-600">
+                <span class="ml-1">Medio</span>
+              </label>
+              <label class="inline-flex items-center">
+                <input type="radio" name="riesgo_cultural" value="Bajo" class="h-4 w-4 text-blue-600">
+                <span class="ml-1">Bajo</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Riesgo de impacto ambiental -->
+          <div>
+            <h3 class="inline-block bg-[#f0ece4] px-3 py-1 rounded text-base font-semibold text-gray-800 mb-2">
+              Riesgo de impacto ambiental
+            </h3>
+            <div class="flex items-center gap-4 mt-1 text-sm text-gray-700">
+              <label class="inline-flex items-center">
+                <input type="radio" name="riesgo_ambiental" value="Alto" class="h-4 w-4 text-blue-600">
+                <span class="ml-1">Alto</span>
+              </label>
+              <label class="inline-flex items-center">
+                <input type="radio" name="riesgo_ambiental" value="Medio" class="h-4 w-4 text-blue-600">
+                <span class="ml-1">Medio</span>
+              </label>
+              <label class="inline-flex items-center">
+                <input type="radio" name="riesgo_ambiental" value="Bajo" class="h-4 w-4 text-blue-600">
+                <span class="ml-1">Bajo</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Segunda línea: Daños naturales -->
+        <div class="mb-4">
+          <label class="inline-flex items-center text-sm text-gray-700">
+            <input type="checkbox" name="danos_naturales" class="h-4 w-4 text-blue-600">
+            <span class="ml-2 font-medium">Daños naturales</span>
+          </label>
+          <textarea name="comentario_danos_naturales" rows="2"
+            class="mt-2 block w-full rounded-md border border-gray-300 text-black p-2"
+            placeholder="Comentarios sobre daños naturales"></textarea>
+        </div>
+
+        <!-- Tercera línea: Daños antrópicos -->
+        <div class="mb-4">
+          <label class="inline-flex items-center text-sm text-gray-700">
+            <input type="checkbox" name="danos_antropicos" class="h-4 w-4 text-blue-600">
+            <span class="ml-2 font-medium">Daños antrópicos</span>
+          </label>
+          <textarea name="comentario_danos_antropicos" rows="2"
+            class="mt-2 block w-full rounded-md border border-gray-300 text-black p-2"
+            placeholder="Comentarios sobre daños antrópicos"></textarea>
+        </div>
+
+        <!-- Cuarta línea: Intervenciones -->
+        <div>
+          <label class="inline-flex items-center text-sm text-gray-700">
+            <input type="checkbox" name="intervenciones" class="h-4 w-4 text-blue-600">
+            <span class="ml-2 font-medium">Intervenciones</span>
+          </label>
+          <textarea name="comentario_intervenciones" rows="2"
+            class="mt-2 block w-full rounded-md border border-gray-300 text-black p-2"
+            placeholder="Comentarios sobre intervenciones"></textarea>
+        </div>
+
+      </details>
+
+
+
+
+
+
+      <!--Bloque V-->
+      <!-- 📝 Observaciones Generales -->
+      <details class=" bg-gray-200 p-6 rounded-lg mb-0">
+        <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+          📝 Observaciones Generales
+        </summary>
+
+        <hr class="my-2">
+
+        <!-- Caja de comentario principal -->
+        <div class="mb-4">
+          <label for="observaciones" class="block text-sm font-medium text-gray-700 mb-1">
+            Observaciones
+          </label>
+          <textarea id="observaciones" name="observaciones" rows="4"
+            class="block w-full rounded-md border border-gray-300 text-black p-2"
+            placeholder="Ingrese sus observaciones generales aquí..."></textarea>
+        </div>
+
+        <!-- Caja de aclaraciones (solo lectura) -->
+        <div>
+          <label for="aclaraciones" class="block text-sm font-medium text-gray-700 mb-1">
+            Aclaraciones
+          </label>
+          <textarea id="aclaraciones" name="aclaraciones" rows="6" readonly
+            class="block w-full rounded-md border border-gray-300 bg-gray-100 text-gray-700 p-2">
+Utilizar las FUR de datos para completar información sobre investigación, fechados y publicaciones. No es obligatorio.
+
+Incluir los archivos originales en formato JPG de fotografías. El nombre de archivo debe coincidir con la sigla del yacimiento. En caso de haber más de una imagen, asignar al final números o letras a cada una.
+
+Si es posible, adjuntar KMZ con localización…
+    </textarea>
+        </div>
+      </details>
+
+
+
+      <!-- Bloque VI. Registro -->
+      <details class=" bg-gray-200 p-6 rounded-lg  mb-0">
+        <summary class="text-lg font-semibold cursor-pointer bg-[#d2b48c] text-gray-900 py-2 px-4 rounded">
+          🗃️ VII. Registro
+        </summary>
+
+        <hr class="my-3">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-gray-800">
+
+          <div>
+            <label for="registro_nombre" class="block font-medium mb-1">Nombre y Apellido</label>
+            <input type="text" id="registro_nombre" name="registro_nombre"
+              class="block w-full border border-gray-300 rounded-md p-2">
+          </div>
+
+          <div>
+            <label for="registro_dni" class="block font-medium mb-1">DNI</label>
+            <input type="text" id="registro_dni" name="registro_dni"
+              class="block w-full border border-gray-300 rounded-md p-2">
+          </div>
+
+          <div>
+            <label for="registro_fecha" class="block font-medium mb-1">Fecha</label>
+            <input type="date" id="registro_fecha" name="registro_fecha"
+              class="block w-full border border-gray-300 rounded-md p-2">
+          </div>
+
+          <div class="col-span-full">
+            <label for="registro_observaciones" class="block font-medium mb-1">Observaciones</label>
+            <textarea id="registro_observaciones" name="registro_observaciones" rows="3"
+              class="block w-full border border-gray-300 rounded-md p-2"></textarea>
+          </div>
+        </div>
+
+      </details>
+      <!-- BOTÓN -->
+      <div class="pt-4 flex justify-center">
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+          Guardar ficha
+        </button>
+</div>
+    </form>
+  </details>
+   
+  
+
+</div>
+
+{% endblock %}
